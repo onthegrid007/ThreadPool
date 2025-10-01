@@ -142,7 +142,7 @@ class ThreadPool : public NonCopyable {
 			std::lock_guard<std::mutex> lock(m_workerMTX);
 			if(m_workers.size() >= m_workerLimit) return;
 			WorkerType* newW{&m_workers.emplace_back()};
-			Semaphore idLock{0};
+			BasicSemaphore idLock{0};
 			PlatformThread([&](WorkerType* self){
 				TaskType T{NullTask};
 				#ifdef _BUILD_PLATFORM_LINUX
@@ -208,8 +208,8 @@ class ThreadPool : public NonCopyable {
 	std::deque<TaskType> m_tasks;
 	std::deque<WorkerType> m_workers;
 	Timestamp m_begin;
-	Semaphore m_workerSem;
-	Semaphore m_taskSem;
+	BasicSemaphore m_workerSem;
+	BasicSemaphore m_taskSem;
 	std::mutex m_workerMTX;
 	std::mutex m_taskMTX;
 	std::mutex m_pauseMTX;
